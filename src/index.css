@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-medical-blue: #2563EB;
+  --color-deep-navy: #0F172A;
+  --color-soft-ivory: #FAFBFC;
+  --color-pure-white: #FFFFFF;
+  --color-light-gray: #F3F4F6;
+  --color-mint-green: #ECFDF5;
+  --color-warm-gray: #6B7280;
+  
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-soft-ivory text-deep-navy font-sans antialiased selection:bg-medical-blue/20 selection:text-medical-blue;
+    overflow-x: hidden;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-2xl border border-white/60 shadow-[0_8px_32px_rgba(0,0,0,0.03)];
+  }
+  
+  .glass-button {
+    @apply relative overflow-hidden bg-white/80 backdrop-blur-md border border-white/50 shadow-sm transition-all duration-500 ease-out hover:shadow-md hover:bg-white;
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-deep-navy to-medical-blue;
+  }
+  
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  @keyframes pulse-slow {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: .5;
+    }
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
